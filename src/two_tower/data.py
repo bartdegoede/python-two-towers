@@ -4,6 +4,7 @@ Each user has a hidden favourite genre and home city. Interactions are sampled
 so that same-genre and same-city events are far more likely — giving the model
 a real signal to learn.
 """
+
 from dataclasses import dataclass
 
 import numpy as np

@@ -6,7 +6,7 @@ requires-python = ">=3.11"
 dependencies = ["torch", "numpy"]
 
 [dependency-groups]
-dev = ["pytest"]
+dev = ["pytest", "ruff"]
 
 [build-system]
 requires = ["hatchling"]
