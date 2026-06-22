@@ -24,6 +24,7 @@ class Dataset:
     vocab: Vocab
     user_city: np.ndarray
     user_fav_genre: np.ndarray
+    user_price_pref: np.ndarray
     event_category: np.ndarray
     event_city: np.ndarray
     event_price: np.ndarray
@@ -49,6 +50,7 @@ def generate_data(
 
     user_city = rng.integers(0, n_cities, n_users)
     user_fav_genre = rng.integers(0, n_genres, n_users)
+    user_price_pref = rng.integers(0, n_price, n_users)
     event_category = rng.integers(0, n_genres, n_events)
     event_city = rng.integers(0, n_cities, n_events)
     event_price = rng.integers(0, n_price, n_events)
@@ -73,6 +75,7 @@ def generate_data(
         vocab=vocab,
         user_city=user_city,
         user_fav_genre=user_fav_genre,
+        user_price_pref=user_price_pref,
         event_category=event_category,
         event_city=event_city,
         event_price=event_price,

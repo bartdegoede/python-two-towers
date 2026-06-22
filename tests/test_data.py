@@ -38,6 +38,13 @@ def test_train_test_disjoint_per_user():
         assert int(e) in ds.user_seen[int(u)]
 
 
+def test_user_price_pref_field():
+    ds = generate_data(n_users=50, n_events=120, seed=0)
+    assert ds.user_price_pref.shape == (50,)
+    assert ds.user_price_pref.min() >= 0
+    assert ds.user_price_pref.max() < ds.vocab.n_price_buckets
+
+
 def test_feature_helpers():
     ds = generate_data(n_users=50, n_events=120, seed=0)
     uf = user_features(ds, np.array([0, 1, 2]))
