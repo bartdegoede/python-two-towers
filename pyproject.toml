@@ -3,7 +3,12 @@ name = "two-tower"
 version = "0.1.0"
 description = "A small two-tower retrieval example for learning."
 requires-python = ">=3.11"
-dependencies = ["torch", "numpy"]
+dependencies = [
+    "torch",
+    "numpy",
+    "lightgbm>=4.6.0",
+    "scikit-learn>=1.9.0",
+]
 
 [dependency-groups]
 dev = ["pytest", "ruff"]
