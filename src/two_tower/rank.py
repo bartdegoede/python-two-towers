@@ -5,6 +5,7 @@ their interactions natively — so it can exploit the price-match cross-effect t
 Trains on content + cross features (no ids), grouped by user (one LambdaRank query per user).
 """
 
+import warnings
 from collections import defaultdict
 
 import numpy as np
@@ -90,6 +91,13 @@ def rank_candidates(
 ) -> list:
     eids = np.asarray(candidate_event_ids)
     uids = np.full(len(eids), user_id)
-    scores = ranker.predict(ranker_features(ds, uids, eids))
+    with warnings.catch_warnings():
+        # We fit and predict on plain numpy arrays; silence sklearn's feature-name notice.
+        warnings.filterwarnings(
+            "ignore",
+            message="X does not have valid feature names",
+            category=UserWarning,
+        )
+        scores = ranker.predict(ranker_features(ds, uids, eids))
     order = np.argsort(-scores)
     return [int(eids[i]) for i in order]
